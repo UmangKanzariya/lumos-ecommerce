@@ -4,11 +4,7 @@ const { Order } = require('../models/Order');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
 const { parsePagination } = require('../utils/queryHelpers');
-const {
-  getRazorpayClient,
-  getRazorpayCredentials,
-  verifyRazorpaySignature,
-} = require('../config/razorpay');
+const razorpayService = require('../config/razorpay');
 
 const REQUIRED_ADDRESS_FIELDS = ['fullName', 'phone', 'street', 'city', 'state', 'postalCode'];
 
@@ -89,8 +85,8 @@ const createRazorpayOrder = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Minimum checkout amount for Razorpay is ₹1.00.');
   }
 
-  const razorpay = getRazorpayClient();
-  const { keyId } = getRazorpayCredentials();
+  const razorpay = razorpayService.getRazorpayClient();
+  const { keyId } = razorpayService.getRazorpayCredentials();
 
   const receipt = `lumos_${req.user._id.toString().slice(-6)}_${Date.now()}`;
   const rzpOrder = await razorpay.orders.create({
@@ -116,7 +112,7 @@ const verifyPaymentAndCreateOrder = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'Razorpay payment verification fields are required.');
   }
 
-  const isSignatureValid = verifyRazorpaySignature({
+  const isSignatureValid = razorpayService.verifyRazorpaySignature({
     razorpay_order_id,
     razorpay_payment_id,
     razorpay_signature,
