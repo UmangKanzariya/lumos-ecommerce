@@ -3,7 +3,7 @@ const Cart = require('../models/Cart');
 const Wishlist = require('../models/Wishlist');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
-const { uploadImageBuffer, deleteImageAsset } = require('../config/cloudinary');
+const cloudinaryService = require('../config/cloudinary');
 const { escapeRegex, parsePagination } = require('../utils/queryHelpers');
 
 function buildProductFilter(query) {
@@ -174,7 +174,7 @@ const createProduct = asyncHandler(async (req, res) => {
   const parsedPrice = parseValidatedNumber(price, 'Price');
   const parsedStock = parseValidatedNumber(stock, 'Stock', { integer: true });
 
-  const uploaded = await uploadImageBuffer(req.file.buffer);
+  const uploaded = await cloudinaryService.uploadImageBuffer(req.file.buffer);
 
   try {
     const product = await Product.create({
@@ -195,7 +195,7 @@ const createProduct = asyncHandler(async (req, res) => {
       product,
     });
   } catch (err) {
-    await deleteImageAsset(uploaded.imagePublicId).catch(() => {});
+    await cloudinaryService.deleteImageAsset(uploaded.imagePublicId).catch(() => {});
     throw err;
   }
 });
@@ -231,7 +231,7 @@ const updateProduct = asyncHandler(async (req, res) => {
   let newUpload = null;
   const previousPublicId = product.imagePublicId;
   if (req.file && req.file.buffer) {
-    newUpload = await uploadImageBuffer(req.file.buffer);
+    newUpload = await cloudinaryService.uploadImageBuffer(req.file.buffer);
     product.imageUrl = newUpload.imageUrl;
     product.imagePublicId = newUpload.imagePublicId;
   }
@@ -240,13 +240,13 @@ const updateProduct = asyncHandler(async (req, res) => {
     await product.save();
   } catch (err) {
     if (newUpload) {
-      await deleteImageAsset(newUpload.imagePublicId).catch(() => {});
+      await cloudinaryService.deleteImageAsset(newUpload.imagePublicId).catch(() => {});
     }
     throw err;
   }
 
   if (newUpload && previousPublicId) {
-    await deleteImageAsset(previousPublicId).catch(() => {});
+    await cloudinaryService.deleteImageAsset(previousPublicId).catch(() => {});
   }
 
   await product.populate('seller', 'name email role');
@@ -265,7 +265,7 @@ const deleteProduct = asyncHandler(async (req, res) => {
 
   ensureProductOwnership(product, req.user);
 
-  await deleteImageAsset(product.imagePublicId).catch(() => {});
+  await cloudinaryService.deleteImageAsset(product.imagePublicId).catch(() => {});
   await product.deleteOne();
 
   await Promise.all([
