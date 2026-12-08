@@ -89,11 +89,20 @@ const createRazorpayOrder = asyncHandler(async (req, res) => {
   const { keyId } = razorpayService.getRazorpayCredentials();
 
   const receipt = `lumos_${req.user._id.toString().slice(-6)}_${Date.now()}`;
-  const rzpOrder = await razorpay.orders.create({
-    amount: amountInPaise,
-    currency: 'INR',
-    receipt,
-  });
+  let rzpOrder;
+  try {
+    rzpOrder = await razorpay.orders.create({
+      amount: amountInPaise,
+      currency: 'INR',
+      receipt,
+    });
+  } catch (err) {
+    const gatewayMsg =
+      err?.error?.description ||
+      err?.message ||
+      'Razorpay order creation failed. Verify RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET.';
+    throw new ApiError(502, `Payment gateway error: ${gatewayMsg}`);
+  }
 
   res.status(200).json({
     success: true,

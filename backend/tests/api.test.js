@@ -320,6 +320,24 @@ test.describe('LumosStore API, RBAC, Cart, and Razorpay Integration Tests', () =
     assert.equal(createRes.status, 200);
     assert.equal(createRes.body.amount, (2999 * 2 + 5000) * 100);
 
+    // Upstream Razorpay 401 should map to 502 so user session is not invalidated
+    const failingMock = test.mock.method(razorpayService, 'getRazorpayClient', () => ({
+      orders: {
+        create: async () => {
+          const sdkErr = new Error();
+          sdkErr.statusCode = 401;
+          sdkErr.error = { code: 'BAD_REQUEST_ERROR', description: 'Authentication failed' };
+          throw sdkErr;
+        },
+      },
+    }));
+    const gatewayErrRes = await request(app)
+      .post('/api/orders/create-razorpay-order')
+      .set('Authorization', `Bearer ${userToken}`);
+    assert.equal(gatewayErrRes.status, 502);
+    assert.match(gatewayErrRes.body.message, /Authentication failed/);
+    failingMock.mock.restore();
+
     const shippingAddress = {
       fullName: 'Regular Shopper',
       phone: '9876543210',

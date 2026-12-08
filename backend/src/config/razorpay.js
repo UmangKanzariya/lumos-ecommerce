@@ -3,8 +3,8 @@ const Razorpay = require('razorpay');
 const ApiError = require('../utils/ApiError');
 
 function getRazorpayCredentials() {
-  const keyId = process.env.RAZORPAY_KEY_ID;
-  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  const keyId = String(process.env.RAZORPAY_KEY_ID || '').trim();
+  const keySecret = String(process.env.RAZORPAY_KEY_SECRET || '').trim();
   if (!keyId || !keySecret) {
     throw new ApiError(
       503,
