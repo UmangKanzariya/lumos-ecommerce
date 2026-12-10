@@ -1,6 +1,10 @@
 # Implementation Report — LumosStore Role-Based E-Commerce Platform
 
+**Candidate:** Umang Kanzariya  
 **Assessment:** Full Stack Developer Internship (One-Day / Two-Day Task)  
+**GitHub Repository:** `https://github.com/UmangKanzariya/lumos-ecommerce`  
+**Live Frontend (Vercel):** `https://lumos-ecommerce-4e3o.vercel.app`  
+**Live Backend (Render):** `https://lumos-ecommerce.onrender.com`  
 **Stack:** MongoDB (Mongoose), Express.js, React (Vite + Tailwind CSS), Node.js, Cloudinary, Razorpay (Test Mode)
 
 ---

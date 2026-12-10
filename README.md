@@ -6,11 +6,11 @@ A full-stack MERN (MongoDB, Express, React, Node.js) role-based e-commerce web a
 
 ## Live Deployment URLs
 
-> Replace the placeholders below immediately after deploying to Render and Vercel.
-
-- **Live Frontend (Vercel):** `https://<your-vercel-app>.vercel.app`
-- **Live Backend (Render):** `https://<your-render-service>.onrender.com`
-- **Backend Health Check:** `https://<your-render-service>.onrender.com/api/health`
+- **GitHub Repository:** `https://github.com/UmangKanzariya/lumos-ecommerce`
+- **Live Frontend (Vercel):** `https://lumos-ecommerce-4e3o.vercel.app`
+- **Live Backend (Render):** `https://lumos-ecommerce.onrender.com`
+- **Backend Health Check:** `https://lumos-ecommerce.onrender.com/api/health`
+- **Mandatory Implementation Report:** [IMPLEMENTATION_REPORT.md](./IMPLEMENTATION_REPORT.md)
 
 ---
 
@@ -148,11 +148,14 @@ Copy `.env.example` into `.env` inside both `backend/` and `frontend/` (never co
 
 ## Screenshots
 
-> Add 2–3 screenshots of the running application (Storefront Catalog, Cart + Razorpay Checkout, and Admin/Sales Dashboard) under `docs/screenshots/` after deploying or running locally.
+### Storefront Hero & Search Filters
+![Storefront and Filters](docs/screenshots/storefront.jpg)
 
-- Storefront & Search Filters: `docs/screenshots/storefront.png`
-- Cart & Razorpay Test Checkout: `docs/screenshots/checkout.png`
-- Admin / Sales Role Dashboard: `docs/screenshots/dashboard.png`
+### Product Catalog Grid & Stock Status
+![Product Catalog Grid](docs/screenshots/catalog-grid.jpg)
+
+### Sales Person Role Dashboard
+![Sales Person Dashboard](docs/screenshots/sales-dashboard.png)
 
 ---
 
